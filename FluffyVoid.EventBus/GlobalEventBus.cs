@@ -13,14 +13,14 @@
         /// </summary>
         private Dictionary<Type, List<Delegate>> _events;
         /// <summary>
-        ///     Singleton instance member
-        /// </summary>
-        private static GlobalEventBus? s_instance;
-        /// <summary>
         ///     Thread locking object to protect data from being accessed from multiple
         ///     threads
         /// </summary>
         private object _threadLock = new object();
+        /// <summary>
+        ///     Singleton instance member
+        /// </summary>
+        private static GlobalEventBus? s_instance;
         /// <summary>
         ///     Instance property that creates the instance during the first call to the
         ///     EventBus, otherwise the EventBus
@@ -35,14 +35,6 @@
         private GlobalEventBus()
         {
             _events = new Dictionary<Type, List<Delegate>>();
-        }
-
-        /// <summary>
-        ///     Resets the singleton instance for reinitialization
-        /// </summary>
-        public static void Reset()
-        {
-            s_instance = null;
         }
         /// <summary>
         ///     Returns the current count of subscribers for a desired event type
@@ -111,6 +103,14 @@
             {
                 Instance._events[eventId] = callbacks;
             }
+        }
+
+        /// <summary>
+        ///     Resets the singleton instance for reinitialization
+        /// </summary>
+        public static void Reset()
+        {
+            s_instance = null;
         }
         /// <summary>
         ///     Subscribes a callback to an event
