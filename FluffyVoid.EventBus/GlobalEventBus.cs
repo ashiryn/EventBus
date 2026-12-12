@@ -20,7 +20,7 @@
         ///     Thread locking object to protect data from being accessed from multiple
         ///     threads
         /// </summary>
-        private static object s_threadLock = new object();
+        private object _threadLock = new object();
         /// <summary>
         ///     Instance property that creates the instance during the first call to the
         ///     EventBus, otherwise the EventBus
@@ -38,6 +38,13 @@
         }
 
         /// <summary>
+        ///     Resets the singleton instance for reinitialization
+        /// </summary>
+        public static void Reset()
+        {
+            s_instance = null;
+        }
+        /// <summary>
         ///     Returns the current count of subscribers for a desired event type
         /// </summary>
         /// <typeparam name="TEvent">The type of event to get the count of subscribers for</typeparam>
@@ -47,7 +54,7 @@
         {
             int  count    = 0;
             Type eventKey = typeof(TEvent);
-            lock (s_threadLock)
+            lock (Instance._threadLock)
             {
                 if (Instance._events.ContainsKey(eventKey))
                 {
@@ -68,7 +75,7 @@
         {
             Type           eventId = typeof(TEvent);
             List<Delegate> callbacks;
-            lock (s_threadLock)
+            lock (Instance._threadLock)
             {
                 if (!Instance._events.ContainsKey(eventId))
                 {
@@ -100,7 +107,7 @@
                 }
             }
 
-            lock (s_threadLock)
+            lock (Instance._threadLock)
             {
                 Instance._events[eventId] = callbacks;
             }
@@ -114,7 +121,7 @@
             where TEvent : EventArgs
         {
             Type eventId = typeof(TEvent);
-            lock (s_threadLock)
+            lock (Instance._threadLock)
             {
                 if (!Instance._events.ContainsKey(eventId))
                 {
@@ -133,7 +140,7 @@
             where TEvent : EventArgs
         {
             Type eventId = typeof(TEvent);
-            lock (s_threadLock)
+            lock (Instance._threadLock)
             {
                 if (!Instance._events.ContainsKey(eventId))
                 {
